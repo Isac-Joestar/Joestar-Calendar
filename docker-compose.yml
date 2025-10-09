@@ -1,20 +1,18 @@
 version: '3.8'
 
 services:
-  mongodb:
-    build:
-      context: .
-      dockerfile: Dockerfile.mongo
-    container_name: joestar-calendar
-    ports:
-      - '27017:27017'
-    volumes:
-      - mongodb_data:/data/db
-    command:
-      ['mongod', '--replSet', 'rs0', '--auth', '--keyFile', '/mongo-keyfile']
+  postgres:
+    image: postgres:15
+    container_name: joestar-calendar-db
+    restart: always
     environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: example
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 0312
+      POSTGRES_DB: joestar_calendar
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
 volumes:
-  mongodb_data:
+  postgres_data:
