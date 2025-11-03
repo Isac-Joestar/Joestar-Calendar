@@ -9,8 +9,7 @@ datasource db {
 
 model User {
   id        Int       @id @default(autoincrement())
-  firstname String
-  lastname  String
+  name      String
   email     String    @unique
   password  String
   role      UserRole?
@@ -20,6 +19,18 @@ model User {
   updatedAt DateTime  @updatedAt
 
   @@map("users")
+}
+
+model Address{
+  id        String   @id @default(uuid())
+  street    String
+  number    String
+  city      String
+  state     String
+  country   String
+  zipCode   String
+  location  Unsupported("geometry(Point,4326)") 
+  createdAt DateTime @default(now())
 }
 
 enum UserRole {
