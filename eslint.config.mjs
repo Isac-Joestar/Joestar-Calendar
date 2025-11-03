@@ -21,6 +21,11 @@ export default defineConfig([
       'eslint.config.mjs',
       'node_modules/**',
     ],
+    ignorePatterns: [
+      'package.json',
+      'package-lock.json',
+      '**/*.json',
+    ],
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     languageOptions: {
       parser: tsParser,
